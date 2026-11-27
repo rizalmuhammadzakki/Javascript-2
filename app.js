@@ -41,16 +41,54 @@ function tampilkan() {
 function renderTabel(data) {
   tbody.replaceChildren();   // kosongkan isi tabel
 
-  // TODO:
-  //  Untuk setiap mahasiswa m di data (for...of):
-  //   1. buat <tr>, beri class 'lulus' atau 'tidak-lulus' (classList.add)
-  //   2. untuk setiap nilai di [m.nim, m.nama, m.tugas, m.uts, m.uas, m.nilaiAkhir, m.grade]
-  //      buat <td>, isi dengan textContent (BUKAN innerHTML), append ke <tr>
-  //   3. append <tr> ke tbody
-  //
-  //  BONUS (Langkah 7): tambahkan <td> berisi <button class="btn-hapus" data-nim="...">Hapus</button>
-  //
-  //  Jika data kosong: tampilkan satu baris "Tidak ada data" (td.colSpan = 8)
+  for (const m of data) {
+    const tr = document.createElement('tr');
+
+    if (m.lulus) {
+      tr.classList.add('lulus');
+    } else {
+      tr.classList.add('tidak-lulus');
+    }
+
+    for (const nilai of [
+      m.nim,
+      m.nama,
+      m.tugas,
+      m.uts,
+      m.uas,
+      m.nilaiAkhir,
+      m.grade
+    ]) {
+      const td = document.createElement('td');
+      td.textContent = nilai;
+      tr.appendChild(td);
+    }
+
+    // BONUS: tombol hapus
+    const tdHapus = document.createElement('td');
+    const tombol = document.createElement('button');
+
+    tombol.classList.add('btn-hapus');
+    tombol.dataset.nim = m.nim;
+    tombol.textContent = 'Hapus';
+
+    tdHapus.appendChild(tombol);
+    tr.appendChild(tdHapus);
+
+    tbody.appendChild(tr);
+  }
+
+  // Jika data kosong
+  if (data.length === 0) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+
+    td.colSpan = 8;
+    td.textContent = 'Tidak ada data';
+
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
 }
 
 // =============================================================
