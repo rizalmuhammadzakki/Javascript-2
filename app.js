@@ -64,7 +64,6 @@ function renderTabel(data) {
       tr.appendChild(td);
     }
 
-    // BONUS: tombol hapus
     const tdHapus = document.createElement('td');
     const tombol = document.createElement('button');
 
@@ -78,7 +77,6 @@ function renderTabel(data) {
     tbody.appendChild(tr);
   }
 
-  // Jika data kosong
   if (data.length === 0) {
     const tr = document.createElement('tr');
     const td = document.createElement('td');
@@ -129,7 +127,9 @@ function tampilkanPesan(teks, jenis) {
 // =============================================================
 // LANGKAH 5: pencarian
 // =============================================================
-// TODO: saat user mengetik di inputCari (event 'input'), panggil tampilkan()
+inputCari.addEventListener('input', () => {
+  tampilkan();
+});
 
 // =============================================================
 // LANGKAH 6: tambah mahasiswa
@@ -146,15 +146,30 @@ form.addEventListener('submit', async (event) => {
     uas: f.get('uas') === '' ? NaN : Number(f.get('uas')),
   };
 
-  // TODO:
-  //  1. const errors = validasiMahasiswa(baru); jika ada error -> tampilkanPesan(..., 'error') lalu return
-  //  2. simpan lewat API:  const hasil = await tambahMahasiswa(baru);
-  //     (jika ditolak, api.js melempar Error -> otomatis masuk ke catch)
-  //  3. const [r] = buatRekap([hasil]);
-  //     tampilkanPesan(`${r.nama} tersimpan: nilai ${r.nilaiAkhir} (${r.grade})`, 'sukses')
-  //  4. form.reset(), lalu await muatData()
-  //  Bungkus langkah 2-4 dengan try/catch;
-  //  di catch: tampilkanPesan(`Gagal menyimpan: ${err.message}`, 'error')
+  const errors = validasiMahasiswa(baru);
+
+  if (errors.length > 0) {
+    tampilkanPesan(errors.join(', '), 'error');
+    return;
+  }
+
+  try {
+    const hasil = await tambahMahasiswa(baru);
+
+    const [r] = buatRekap([hasil]);
+
+    tampilkanPesan(
+      `${r.nama} tersimpan: nilai ${r.nilaiAkhir} (${r.grade})`,
+      'sukses'
+    );
+
+    form.reset();
+
+    await muatData();
+
+  } catch (err) {
+    tampilkanPesan(`Gagal menyimpan: ${err.message}`, 'error');
+  }
 });
 
 // =============================================================
