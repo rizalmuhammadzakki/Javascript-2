@@ -175,11 +175,28 @@ form.addEventListener('submit', async (event) => {
 // =============================================================
 // LANGKAH 7 (BONUS): hapus dengan event delegation
 // =============================================================
-// TODO: satu listener 'click' di tbody.
-//  const tombol = event.target.closest('.btn-hapus'); if (!tombol) return;
-//  ambil nim dari tombol.dataset.nim, konfirmasi dengan confirm(...),
-//  const teks = await hapusMahasiswa(nim); tampilkanPesan(teks, 'sukses'); lalu muatData()
-//  (bungkus dengan try/catch)
+tbody.addEventListener('click', async (event) => {
+  const tombol = event.target.closest('.btn-hapus');
+
+  if (!tombol) return;
+
+  const nim = tombol.dataset.nim;
+
+  if (!confirm(`Apakah Anda yakin ingin menghapus mahasiswa dengan NIM ${nim}?`)) {
+    return;
+  }
+
+  try {
+    const teks = await hapusMahasiswa(nim);
+
+    tampilkanPesan(teks, 'sukses');
+
+    await muatData();
+
+  } catch (err) {
+    tampilkanPesan(`Gagal menghapus: ${err.message}`, 'error');
+  }
+});
 
 // ---------- Mulai ----------
 muatData();
