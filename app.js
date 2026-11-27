@@ -95,13 +95,29 @@ function renderTabel(data) {
 // LANGKAH 4: statistik
 // =============================================================
 function renderStatistik(data) {
-  // TODO: isi textContent dari elemen berikut memakai function dari nilai.js
-  //  #stat-jumlah      -> jumlah mahasiswa
-  //  #stat-lulus       -> contoh "6/8"        (filter m.lulus)
-  //  #stat-rata        -> hitungRataRata(data)
-  //  #stat-tertinggi   -> contoh "Siti Nurhaliza (92)"  (cariTertinggi, hati-hati jika null)
-  //  #stat-distribusi  -> contoh "A: 1 · B: 3 · C: 2 · D: 1 · E: 1"
-  //                       Petunjuk: Object.entries(hitungDistribusiGrade(data)).map(...).join(' · ')
+  document.querySelector('#stat-jumlah').textContent = data.length;
+
+  const jumlahLulus = data.filter((m) => m.lulus).length;
+
+  document.querySelector('#stat-lulus').textContent =
+    `${jumlahLulus}/${data.length}`;
+
+  document.querySelector('#stat-rata').textContent =
+    hitungRataRata(data);
+
+  const tertinggi = cariTertinggi(data);
+
+  document.querySelector('#stat-tertinggi').textContent =
+    tertinggi
+      ? `${tertinggi.nama} (${tertinggi.nilaiAkhir})`
+      : '-';
+
+  const distribusi = hitungDistribusiGrade(data);
+
+  document.querySelector('#stat-distribusi').textContent =
+    Object.entries(distribusi)
+      .map(([grade, jumlah]) => `${grade}: ${jumlah}`)
+      .join(' · ');
 }
 
 // Sudah jadi
