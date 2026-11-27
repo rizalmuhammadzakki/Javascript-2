@@ -19,12 +19,13 @@ let semuaData = [];   // hasil rekap (sudah ada nilaiAkhir, grade, lulus)
 // LANGKAH 3a: ambil data dari API (api.js)
 // =============================================================
 async function muatData() {
-  // TODO:
-  //  1. const daftar = await ambilMahasiswa()  <- data mentah: nim, nama, tugas, uts, uas
-  //  2. semuaData = buatRekap(daftar)          <- hitung nilai (fungsi Lab 1)
-  //  3. panggil tampilkan()
-  //  Bungkus dengan try/catch; di catch panggil
-  //  tampilkanPesan(`Gagal memuat data: ${err.message}`, 'error')
+  try {
+    const daftar = await ambilMahasiswa();
+    semuaData = buatRekap(daftar);
+    tampilkan();
+  } catch (err) {
+    tampilkanPesan(`Gagal memuat data: ${err.message}`, 'error');
+  }
 }
 
 // Sudah jadi: menampilkan tabel (hasil pencarian) + statistik (seluruh data)
